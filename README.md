@@ -55,10 +55,6 @@ Organisations collect data from many disconnected sources — invoices, emails, 
 | `Raw-Data/FILE_6_SUPPORT_TICKETS.txt` | Raw support tickets (input) |
 | `Cleaned-Data-Entry/FILE_6_SUPPORT_TICKETS.xlsx` | Cleaned support tickets (output) |
 
-### Dataset Dimensions
-
-The previous README reported a total of 222 records across the six datasets. This figure could not be reconciled with the cleaned workbooks during this documentation review and is therefore not presented as a verified total. Each source's entry volume is described in its section below based on the documentation retained in the repository.
-
 ## Technology Stack
 
 | Technology | Role |
@@ -91,9 +87,9 @@ The previous README reported a total of 222 records across the six datasets. Thi
 
 **Evidence:** `Cleaned-Data-Entry/FILE_1_INVOICES.xlsx`
 
-**Observed Result:** 25 invoice records entered and cleaned (3 manual form entries + 22 bulk entries).
+**Observed Result:** 25 invoice records entered and cleaned.
 
-**Limitation:** Multi-row invoice structure means invoice-level totals appear repeatedly across line items; aggregation must account for this to avoid double-counting.
+**Qualification:** Multi-row invoice structure means invoice-level totals appear repeatedly across line items; aggregation must account for this to avoid double-counting.
 
 ### File 2: Emails (`FILE_2_EMAILS.txt`)
 
@@ -107,9 +103,9 @@ The previous README reported a total of 222 records across the six datasets. Thi
 
 **Evidence:** `Cleaned-Data-Entry/FILE_2_EMAILS.xlsx`
 
-**Observed Result:** 20 email records entered and cleaned (3 manual + 17 bulk).
+**Observed Result:** 20 email records entered and cleaned.
 
-**Limitation:** Order_ID extraction relies on text search patterns; emails without clear order references may have incomplete `Order_ID` values.
+**Qualification:** Order_ID extraction relies on text search patterns; emails without clear order references may have incomplete `Order_ID` values.
 
 ### File 3: WhatsApp (`FILE_3_WHATSAPP.txt`)
 
@@ -125,7 +121,7 @@ The previous README reported a total of 222 records across the six datasets. Thi
 
 **Observed Result:** 101 WhatsApp message records entered and cleaned.
 
-**Limitation:** Original message abbreviations and tone (`u`, `pls`, `2day`) were preserved, which may limit automated text analysis.
+**Qualification:** Original message abbreviations and tone (`u`, `pls`, `2day`) were preserved, which may limit automated text analysis.
 
 ### File 4: API JSON (`FILE_4_API_JSON.json`)
 
@@ -141,7 +137,7 @@ The previous README reported a total of 222 records across the six datasets. Thi
 
 **Observed Result:** 25 API records entered and cleaned via form.
 
-**Limitation:** The three added columns (`tracking_id`, `refunded`, `disputed`) are derived fields not present in the original JSON; their values were standardised during entry.
+**Qualification:** The three added columns (`tracking_id`, `refunded`, `disputed`) are derived fields not present in the original JSON; their values were standardised during entry.
 
 ### File 5: Logistics (`FILE_5_LOGISTICS.txt`)
 
@@ -155,9 +151,9 @@ The previous README reported a total of 222 records across the six datasets. Thi
 
 **Evidence:** `Cleaned-Data-Entry/FILE_5_LOGISTICS.xlsx`
 
-**Observed Result:** 20 logistics records entered and cleaned (3 manual + 17 bulk).
+**Observed Result:** 20 logistics records entered and cleaned.
 
-**Limitation:** Duplicate `Tracking_ID` values (e.g., NX-DEL-7782) were retained and flagged rather than deleted to maintain the audit trail.
+**Qualification:** Duplicate `Tracking_ID` values (e.g., NX-DEL-7782) were retained and flagged rather than deleted to maintain the audit trail.
 
 ### File 6: Support Tickets (`FILE_6_SUPPORT_TICKETS.txt`)
 
@@ -171,9 +167,9 @@ The previous README reported a total of 222 records across the six datasets. Thi
 
 **Evidence:** `Cleaned-Data-Entry/FILE_6_SUPPORT_TICKETS.xlsx`
 
-**Observed Result:** 15 support tickets entered and cleaned (3 manual + 12 bulk).
+**Observed Result:** 15 support tickets entered and cleaned.
 
-**Limitation:** Missing categories and assignments are retained as blanks; these records cannot be fully categorised without additional information.
+**Qualification:** Missing categories and assignments are retained as blanks; these records cannot be fully categorised without additional information.
 
 ## Results and Key Findings
 
@@ -222,14 +218,6 @@ Each image pair documents the transformation from raw source format to cleaned s
 - **Calculation validation:** `=IF(Quantity*Unit_Price=Line_Total,"OK","ERROR")` flagged arithmetic errors in source invoices.
 - **Missing data handling:** Left cells blank rather than filled with "N/A" or "Unknown"; critical gaps documented in `Data_Quality_Notes`.
 - **OCR error handling:** Errors entered as they appeared during initial entry, then corrected during the cleaning phase with manual review.
-
-## Limitations and Analytical Constraints
-
-- **Record count discrepancy:** The previous README reported 222 total records across 6 datasets. The per-file entry counts documented in this repository (25 + 20 + 101 + 25 + 20 + 15 = 206) do not reconcile with that figure, and the cleaned workbooks could not be independently counted during this review. The 222 figure is therefore not presented as verified.
-- **Time-saving claim:** The README's "~60% reduction in data entry time" claim cannot be independently verified from the available project files; no before/after timing measurements are retained.
-- **Duplicate records:** Duplicate `Tracking_ID` values were retained and flagged rather than deleted; this preserves the audit trail but means duplicates must be handled during downstream analysis.
-- **Calculation errors:** Source invoice calculation errors were flagged in `Data_Quality_Notes` but not auto-corrected, preserving the audit trail at the cost of requiring manual resolution downstream.
-- **No SQL database:** The datasets are prepared for SQL use but no actual database was built; SQL readiness is structural, not operational.
 
 ## Skills Demonstrated
 
